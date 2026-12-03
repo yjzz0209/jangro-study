@@ -158,8 +158,22 @@ let st = { a:{}, w:{}, days:[], fs:16, ts:0 };
 let view = { tab:'home', t:'구약', book:null }, ses = null;
 
 /* ---------- storage: this phone first, then the signed-in account ---------- */
-const LS = 'jangro-study-v1';
+/* 공부하는 사람별로 따로 저장: 아빠 / 엄마 */
+const WHO_KEY = 'jangro-who', KEYS = { '아빠': 'jangro-study-v1', '엄마': 'jangro-study-mom' };
+let who = null; try { who = localStorage.getItem(WHO_KEY); } catch (e) {}
+if (!KEYS[who]) who = null;
+let LS = KEYS[who] || KEYS['아빠'];
+function loadWho(w) {
+  who = w; LS = KEYS[w]; try { localStorage.setItem(WHO_KEY, w); } catch (e) {}
+  st = { a: {}, w: {}, days: [], fs: st.fs || 16, ts: 0 };
+  try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s && s.a) st = Object.assign(st, s); } catch (e) {}
+  applyFs && applyFs();
+}
 try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s && s.a) st = Object.assign(st, s); } catch (e) {}
+function renderWho() {
+  return `<div class="load" style="gap:18px"><h1>누가 공부하나요?</h1><p class="sub">기록이 사람마다 따로 저장돼요.<br>나중에 내 기록 탭에서 바꿀 수 있어요.</p>
+  <div class="acts" style="width:min(320px,80vw)">${Object.keys(KEYS).map(w => `<button class="btn" data-who="${w}" style="min-height:64px;font-size:1.2rem">${w}</button>`).join('')}</div></div>`;
+}
 function save() {
   st.ts = Date.now();
   try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
@@ -185,6 +199,7 @@ function tabs() {
     `<button data-tab="${k}" class="${view.tab === k ? 'on' : ''}" aria-label="${t}">${svg(i)}<span>${t}</span>${k === 'wrong' && wc ? `<span class="dot">${wc > 99 ? '99+' : wc}</span>` : ''}</button>`).join('');
 }
 function render() {
+  if (!who) { $('#tabs').hidden = true; $('#app').innerHTML = renderWho(); return; }
   tabs(); window.scrollTo(0, 0);
   if (ses) { $('#app').innerHTML = ses.done ? renderResult() : renderQ(); return; }
   const v = view.book ? renderBook : { home: renderHome, study: renderStudy, wrong: renderWrong, me: renderMe }[view.tab];
@@ -198,7 +213,7 @@ function ringSvg(p) {
 function renderHome() {
   const o = overall(), wc = wrongIds().length, sk = streak();
   const msg = o.s === 0 ? '오늘 첫 문제부터 시작해 볼까요?' : o.score >= 90 ? '이대로면 합격선 훨씬 위예요.' : o.score >= 60 ? '절반을 넘었어요. 오답만 잡으면 돼요.' : '하루 10문제씩이면 충분해요.';
-  return `<p class="sub" style="margin-top:8px">아빠, 오늘도 한 걸음</p>
+  return `<p class="sub" style="margin-top:8px">${esc(who)}, 오늘도 한 걸음</p>
   <h1>장로고시 성경<br>${esc(msg)}</h1>
   <div class="card" style="margin-top:20px">
     <div class="ring">${ringSvg(o.score)}<div><p class="mut" style="margin:0">지금 실력이면 예상 점수</p><div class="big">${o.score}<span style="font-size:1.2rem">점</span></div><p class="mut" style="margin:6px 0 0">전체 ${o.n}문제 중 ${o.o}문제를 맞혔어요</p></div></div>
@@ -210,7 +225,7 @@ function renderHome() {
     <button class="act" data-go="redo"${wc ? '' : ' disabled'}><span class="ico">${svg('redo')}</span><div><b>오답만 다시 풀기</b><span>${wc ? `틀린 문제 ${wc}개 · 맞히면 노트에서 빠져요` : '아직 틀린 문제가 없어요'}</span></div><i>›</i></button>
     <button class="act" data-tab="study"><span class="ico">${svg('open')}</span><div><b>권별 개념 공부</b><span>66권 요약 보고 그 권 문제 풀기</span></div><i>›</i></button>
   </div>
-  <p class="credit">${esc(MAKER)} <b>×</b> Claude 가 아빠를 위해 함께 만들었어요</p>`;
+  <p class="credit">${esc(MAKER)} <b>×</b> Claude 가 아빠 엄마를 위해 함께 만들었어요</p>`;
 }
 function renderStudy() {
   const bs = BOOKS.filter(b => b.testament === view.t);
@@ -242,7 +257,8 @@ function renderWrong() {
 function renderMe() {
   const o = overall();
   const weak = BOOKS.map(b => ({ b, s: bookStat(b) })).filter(x => x.s.s).sort((x, y) => x.s.o / x.s.n - y.s.o / y.s.n).slice(0, 5);
-  return `<h1>내 기록</h1>
+  return `<h1>${esc(who)}의 기록</h1>
+  <div class="seg" role="tablist" aria-label="공부하는 사람">${Object.keys(KEYS).map(w => `<button data-who="${w}" class="${who === w ? 'on' : ''}">${w}</button>`).join('')}</div>
   <div class="stats"><div class="stat"><b>${o.s}/${o.n}</b><span>풀어본 문제</span></div><div class="stat"><b>${o.acc}%</b><span>정답률</span></div><div class="stat"><b>${st.days.length}일</b><span>공부한 날</span></div></div>
   <h2>보강이 필요한 책</h2>${weak.length ? `<div class="list">${weak.map(({ b, s }) => { const p = Math.round(s.o / s.n * 100); return `<button class="row" data-book="${esc(b.id)}"><div><b>${esc(b.name)}</b><div class="mut">${s.o}/${s.n} 맞힘</div></div><div class="r"><div class="mut">${p}%</div><div class="bar"><div style="width:${p}%;background:var(--red)"></div></div></div></button>`; }).join('')}</div>` : '<p class="sub">문제를 풀면 약한 책을 찾아드려요.</p>'}
   <h2>글자 크기</h2><div class="fsz">${[[16,'보통'],[18,'크게'],[20,'아주 크게']].map(([v, t]) => `<button data-fs="${v}" class="${st.fs === v ? 'on' : ''}">${t}</button>`).join('')}</div>
@@ -287,7 +303,7 @@ function finish() {
 function renderResult() {
   const s = ses, ok = s.ids.filter((id, i) => s.picks[i] === Q[id].answer).length, n = s.ids.length, sc = Math.round(ok / n * 100);
   const miss = s.ids.map((id, i) => ({ id, p: s.picks[i] })).filter(x => x.p !== Q[x.id].answer);
-  const msg = sc === 100 ? '만점이에요! 아빠 최고예요.' : sc >= 80 ? '아주 잘하셨어요.' : sc >= 60 ? '조금만 더 하면 돼요.' : '틀린 문제만 다시 보면 금방 올라요.';
+  const msg = sc === 100 ? `만점이에요! ${who} 최고예요.` : sc >= 80 ? '아주 잘하셨어요.' : sc >= 60 ? '조금만 더 하면 돼요.' : '틀린 문제만 다시 보면 금방 올라요.';
   return `<div class="res"><p class="sub">${esc(s.title)}</p><div class="big">${sc}<span style="font-size:1.4rem">점</span></div><h1 style="font-size:1.4rem">${esc(msg)}</h1><p class="mut">${n}문제 중 ${ok}문제 정답</p></div>
   ${miss.length ? `<h2>틀린 문제 ${miss.length}개</h2><div class="list">${miss.map(({ id, p }) => { const q = Q[id]; return `<div class="wn"><p style="font-weight:700">${esc(q.q)} <span class="ref">${esc(q.ref)}</span></p>${p != null ? `<p><span class="tag n">내 답</span>${esc(q.choices[p])}</p>` : ''}<p><span class="tag y">정답</span><b>${esc(q.choices[q.answer])}</b></p><p class="mut">${esc(q.exp)}</p></div>`; }).join('')}</div>` : ''}
   <div class="foot"><div>${miss.length ? '<button class="btn w" data-go="missed">틀린 것만 다시</button>' : ''}<button class="btn" data-home>홈으로</button></div></div>`;
@@ -297,6 +313,7 @@ function renderResult() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return;
   const d = t.dataset;
+  if (d.who) { const first = !who; loadWho(d.who); ses = null; view.book = null; if (first) view.tab = 'home'; render(); if (!first) toast(d.who + '의 기록으로 바꿨어요'); return; }
   if (d.tab) { ses = null; view.tab = d.tab; view.book = null; render(); }
   else if (d.t) { view.t = d.t; render(); }
   else if (d.book) { view.book = d.book; render(); }
