@@ -282,7 +282,7 @@ function loadKey(pw) {
   if (!pw) return;
   keyLoading = true; keyErr = '';
   decryptBook(pw).then(x => { KEY = x.data; try { localStorage.setItem(PW_KEY, x.pw); } catch (e) {} })
-    .catch(err => { keyErr = err.message === 'badpw' ? `비밀번호가 달라요. 입력된 글자: "${pwCandidates(pw)[0] || ''}" — 띄어쓰기 없이 장로합격 네 글자인지 확인해 주세요.` : '문제를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; if (err.message === 'badpw') try { localStorage.removeItem(PW_KEY); } catch (e) {} })
+    .catch(err => { keyErr = err.message === 'badpw' ? `비밀번호가 달라요. 입력된 글자: "${pwCandidates(pw)[0] || ''}" — 숫자 네 자리를 다시 확인해 주세요.` : '문제를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; if (err.message === 'badpw') try { localStorage.removeItem(PW_KEY); } catch (e) {} })
     .finally(() => { keyLoading = false; if (view.tab === 'key') render(); });
 }
 const kid = (b, it) => b.book + '#' + it.no;
@@ -340,7 +340,7 @@ function renderKey() {
     loadKey();
     if (keyLoading) return `<h1>문제집</h1><p class="sub">문제를 여는 중이에요…</p>`;
     return `<h1>문제집</h1><p class="sub">가족만 볼 수 있게 잠겨 있어요.<br>비밀번호를 한 번만 넣으면 이 폰에선 계속 열려요.</p>
-    <form class="kin" id="pwf" style="margin-top:20px"><input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="가족 비밀번호" aria-label="가족 비밀번호"><button class="kb">열기</button></form>
+    <form class="kin" id="pwf" style="margin-top:20px"><input id="pw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="가족 비밀번호" aria-label="가족 비밀번호"><button class="kb">열기</button></form>
     ${keyErr ? `<p style="color:var(--red);margin-top:10px">${esc(keyErr)}</p>` : ''}`;
   }
   if (view.key == null) {
