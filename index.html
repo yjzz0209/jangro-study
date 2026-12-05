@@ -257,9 +257,20 @@ let KEY = null, keyLoading = false, keyErr = '';
 const CIRC = ['', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
 const PW_KEY = 'jangro-pw';
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function decryptBook(pw) {
-  const r = await fetch('data/book.enc'); if (!r.ok) throw new Error('nofile');
-  const e = await r.json(), enc = new TextEncoder();
+/* 한글 입력기 문제 대비: 공백 제거·정규화, 마지막 글자가 두 번 들어간 경우도 시도 */
+function pwCandidates(raw) {
+  const p = String(raw || '').normalize('NFC').replace(/\s+/g, '');
+  const c = [p]; if (p.length > 1 && p.slice(-1) === p.slice(-2, -1)) c.push(p.slice(0, -1));
+  return [...new Set(c)].filter(Boolean);
+}
+let ENC = null;
+async function decryptBook(raw) {
+  if (!ENC) { const r = await fetch('data/book.enc', { cache: 'no-cache' }); if (!r.ok) throw new Error('nofile'); ENC = await r.json(); }
+  for (const pw of pwCandidates(raw)) { try { return { pw, data: await decryptWith(pw, ENC) }; } catch (x) {} }
+  throw new Error('badpw');
+}
+async function decryptWith(pw, e) {
+  const enc = new TextEncoder();
   const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: e.iter, hash: 'SHA-256' }, base, { name: 'AES-CBC', length: 256 }, false, ['decrypt']);
   let plain; try { plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: b64(e.iv) }, key, b64(e.ct)); } catch (x) { throw new Error('badpw'); }
@@ -270,8 +281,8 @@ function loadKey(pw) {
   pw = pw || (() => { try { return localStorage.getItem(PW_KEY); } catch (e) { return null; } })();
   if (!pw) return;
   keyLoading = true; keyErr = '';
-  decryptBook(pw).then(x => { KEY = x; try { localStorage.setItem(PW_KEY, pw); } catch (e) {} })
-    .catch(err => { keyErr = err.message === 'badpw' ? '비밀번호가 달라요. 다시 입력해 주세요.' : '문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; if (err.message === 'badpw') try { localStorage.removeItem(PW_KEY); } catch (e) {} })
+  decryptBook(pw).then(x => { KEY = x.data; try { localStorage.setItem(PW_KEY, x.pw); } catch (e) {} })
+    .catch(err => { keyErr = err.message === 'badpw' ? `비밀번호가 달라요. 입력된 글자: "${pwCandidates(pw)[0] || ''}" — 띄어쓰기 없이 장로합격 네 글자인지 확인해 주세요.` : '문제를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; if (err.message === 'badpw') try { localStorage.removeItem(PW_KEY); } catch (e) {} })
     .finally(() => { keyLoading = false; if (view.tab === 'key') render(); });
 }
 const kid = (b, it) => b.book + '#' + it.no;
@@ -329,7 +340,7 @@ function renderKey() {
     loadKey();
     if (keyLoading) return `<h1>문제집</h1><p class="sub">문제를 여는 중이에요…</p>`;
     return `<h1>문제집</h1><p class="sub">가족만 볼 수 있게 잠겨 있어요.<br>비밀번호를 한 번만 넣으면 이 폰에선 계속 열려요.</p>
-    <form class="kin" id="pwf" style="margin-top:20px"><input id="pw" type="password" autocomplete="current-password" placeholder="가족 비밀번호" aria-label="가족 비밀번호"><button class="kb">열기</button></form>
+    <form class="kin" id="pwf" style="margin-top:20px"><input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="가족 비밀번호" aria-label="가족 비밀번호"><button class="kb">열기</button></form>
     ${keyErr ? `<p style="color:var(--red);margin-top:10px">${esc(keyErr)}</p>` : ''}`;
   }
   if (view.key == null) {
@@ -351,7 +362,7 @@ function renderKey() {
 }
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
-  if (f.id === 'pwf') { const pw = $('#pw').value.trim(); if (pw) { loadKey(pw); render(); } return; }
+  if (f.id === 'pwf') { const inp = $('#pw'); inp.blur(); setTimeout(() => { const pw = inp.value.trim(); if (pw) { loadKey(pw); render(); } }, 60); return; }
   if (f.dataset.kform != null && KEY && view.key != null) {
     const b = KEY[view.key], it = b.items.find(x => String(x.no) === f.dataset.kform), v = f.a.value.trim(); if (!it || !v) return;
     const ok = [it.ans].concat(it.alt || []).some(a => norm(a) === norm(v));
