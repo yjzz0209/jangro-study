@@ -124,6 +124,12 @@ h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px}
 .kq .fb .kbtns{grid-template-columns:1fr 1fr}
 .kq .fb .kb{font-size:1rem}
 .kref{margin:8px 0 0;font-weight:700;color:var(--ink)}
+.kmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 8px}
+.kmode button{text-align:left;padding:14px;border-radius:16px;background:var(--soft);border:2px solid transparent;min-height:76px}
+.kmode button b{display:block;font-size:15px;color:var(--ink);white-space:nowrap}
+.kmode button span{display:block;font-size:13px;color:var(--sub);margin-top:4px;line-height:1.35}
+.kmode button.on{background:var(--card);border-color:var(--blue);box-shadow:0 2px 8px rgb(0 0 0 / .08)}
+.kmode button.on b{color:var(--blue)}
 .kfoot{display:flex;gap:8px;margin:16px 0 90px}
 .kfoot .btn{flex:1}
 .fb{margin-top:18px;border-radius:18px;padding:18px;animation:up .25s ease}
@@ -293,8 +299,16 @@ function kAnsText(it) {
   return String(it.ans || '');
 }
 function kStat(b) { const bk = st.bk || {}; let s = 0, o = 0; b.items.forEach(it => { const r = bk[kid(b, it)]; if (r) { s++; if (r.ok) o++; } }); return { n: b.items.length, s, o }; }
+/* 공부 방식: study = 정답·해설 먼저 보기, test = 풀면서 채점 */
+const kStudy = () => (st.kmode || 'study') === 'study';
+function kModePick() {
+  const m = st.kmode || 'study';
+  return `<div class="kmode" role="radiogroup" aria-label="공부 방식">
+    <button role="radio" aria-checked="${m === 'study'}" class="${m === 'study' ? 'on' : ''}" data-kmode="study"><b>📖 먼저 공부하기</b><span>정답과 해설을 바로 보며 읽어요</span></button>
+    <button role="radio" aria-checked="${m === 'test'}" class="${m === 'test' ? 'on' : ''}" data-kmode="test"><b>✏️ 풀면서 공부하기</b><span>직접 풀고 바로 채점해요</span></button></div>`;
+}
 function kRow(b, it, prev) {
-  const r = (st.bk || {})[kid(b, it)], done = !!r, show = view.kshow, no = esc(String(it.no)), tp = it.type || 'mc';
+  const show = kStudy(), r = (st.bk || {})[kid(b, it)], done = !!r && !show, no = esc(String(it.no)), tp = it.type || 'mc';
   const open = view.kopen && view.kopen[kid(b, it)];
   const tag = { ox: 'OX', match: '연결', recite: '암송', short: '주관식', other: '보기' }[tp];
   let h = '';
@@ -345,19 +359,22 @@ function renderKey() {
   }
   if (view.key == null) {
     const tot = KEY.reduce((a, b) => { const s = kStat(b); a.n += s.n; a.s += s.s; a.o += s.o; return a; }, { n: 0, s: 0, o: 0 });
-    return `<h1>문제집 풀기</h1><p class="sub">아빠 책의 문제 그대로예요. 누르는 순간 채점하고,<br>왜 답인지 해설과 성경 위치를 바로 보여 드려요.</p>
+    return `<h1>문제집</h1><p class="sub">아빠 책의 문제 그대로예요.<br>공부 방식을 골라 주세요.</p>
+    ${kModePick()}
     <div class="card" style="margin-top:16px"><div class="stats"><div class="stat"><b>${tot.s}</b><span>푼 문제 / ${tot.n}</span></div><div class="stat"><b>${tot.o}</b><span>맞힌 문제</span></div><div class="stat"><b>${tot.s ? Math.round(tot.o / tot.s * 100) : 0}%</b><span>정답률</span></div></div></div>
     <div class="list" style="margin-top:16px">${KEY.map((b, i) => { const s = kStat(b), p = s.n ? Math.round(s.s / s.n * 100) : 0;
       return `<button class="row" data-key="${i}"><div><b>${esc(b.book)}</b><div class="mut">${s.n}문제${s.s ? ` · ${s.o}/${s.s} 맞힘` : ''}</div></div><div class="r"><div class="mut">${s.s ? p + '% 풂' : '시작 전'}</div><div class="bar"><div style="width:${p}%"></div></div></div></button>`; }).join('')}</div>
     <p class="credit">정답과 해설은 Claude가 성경 본문으로 여러 번 따로 풀어 맞춰 본 것이에요.</p>`;
   }
-  const b = KEY[view.key], s = kStat(b), f = view.kf || 'all', bk = st.bk || {};
+  const b = KEY[view.key], s = kStat(b), study = kStudy(), f = study ? 'all' : (view.kf || 'all'), bk = st.bk || {};
   const items = b.items.filter(it => { const r = bk[kid(b, it)]; return f === 'all' || (f === 'no' ? r && !r.ok : !r); });
   return `<div class="top"><button class="back" data-keyback aria-label="문제집 목록">${svg('back')}</button></div>
   <h1>${esc(b.book)}</h1><p class="sub" id="kstat">${s.s}/${s.n} 풀었어요 · ${s.o}개 맞힘</p>
-  <div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['all', '전체'], ['un', '안 푼 것'], ['no', '틀린 것']].map(([k, t]) => `<button data-kf="${k}" class="${f === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+  ${kModePick()}
+  ${study ? `<p class="mut" style="margin:4px 0 0">${b.items.length}문제의 정답과 해설이 모두 펼쳐져 있어요. 다 읽으면 맨 아래에서 테스트로 넘어가세요.</p>`
+    : `<div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['all', '전체'], ['un', '안 푼 것'], ['no', '틀린 것']].map(([k, t]) => `<button data-kf="${k}" class="${f === k ? 'on' : ''}">${t}</button>`).join('')}</div>`}
   <div class="kl">${items.length ? items.map((it, i) => kRow(b, it, items[i - 1])).join('') : `<div class="empty"><p>${f === 'no' ? '틀린 문제가 없어요.' : '다 풀었어요!'}</p></div>`}</div>
-  <div class="kfoot"><button class="btn g" data-kshow>${view.kshow ? '정답 숨기기' : '정답 모두 보기'}</button>${s.s ? `<button class="btn g" data-kreset>이 권 다시 풀기</button>` : ''}</div>
+  <div class="kfoot">${study ? `<button class="btn" data-kmode="test" data-top="1">다 읽었어요 · 이제 테스트 보기</button>` : s.s ? `<button class="btn g" data-kreset>이 권 다시 풀기</button>` : ''}</div>
   <div class="foot"><div>${view.key > 0 ? `<button class="btn g" data-key="${view.key - 1}" style="width:40%">‹ ${esc(KEY[view.key - 1].book)}</button>` : ''}${view.key < KEY.length - 1 ? `<button class="btn" data-key="${view.key + 1}">${esc(KEY[view.key + 1].book)} ›</button>` : ''}</div></div>`;
 }
 document.addEventListener('submit', e => {
@@ -370,14 +387,16 @@ document.addEventListener('submit', e => {
   }
 });
 function onKey(t, d) {
-  if (view.tab !== 'key' || !KEY || view.key == null) return false;
+  if (view.tab !== 'key' || !KEY) return false;
+  if (d.kmode) { if (st.kmode !== d.kmode) { st.kmode = d.kmode; save(); view.kopen = {}; }
+    if (d.top) { render(); scrollTo(0, 0); toast('이제 직접 풀어 보세요. 누르면 바로 채점돼요'); } else { const y = scrollY; render(); scrollTo(0, y); } return true; }
+  if (view.key == null) return false;
   const b = KEY[view.key], find = no => b.items.find(x => String(x.no) === String(no));
   if (d.kp != null) { const it = find(d.kq); if (!it || (st.bk || {})[kid(b, it)]) return true; const p = +d.kp; kRecord(b, it, p, p === it.ans); kRefresh(b, it); return true; }
   if (d.kreveal != null && d.giveup) { const it = find(d.kreveal); kRecord(b, it, null, false); kRefresh(b, it); return true; }
   if (d.kreveal != null) { const it = find(d.kreveal); view.kopen = view.kopen || {}; view.kopen[kid(b, it)] = 1; kRefresh(b, it); return true; }
   if (d.kself != null) { const it = find(d.kq); kRecord(b, it, null, d.kself === '1'); kRefresh(b, it); return true; }
   if (d.kf) { view.kf = d.kf; render(); return true; }
-  if ('kshow' in d) { view.kshow = !view.kshow; const y = scrollY; render(); scrollTo(0, y); return true; }
   if ('kreset' in d) { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = '한 번 더 누르면 지워져요'; return true; } b.items.forEach(it => { delete st.bk[kid(b, it)]; }); save(); view.kopen = {}; render(); toast(b.book + ' 기록을 지웠어요'); return true; }
   return false;
 }
@@ -396,7 +415,7 @@ function renderHome() {
     <div class="stats"><div class="stat"><b>${o.s}</b><span>풀어본 문제</span></div><div class="stat"><b>${o.acc}%</b><span>정답률</span></div><div class="stat"><b>${sk}일</b><span>연속 공부</span></div></div>
   </div>
   <div class="acts">
-    <button class="act" data-tab="key"><span class="ico">${svg('open')}</span><div><b>문제집 풀기</b><span>책을 펴고 번호만 누르면 바로 채점 · 근거와 성경 위치까지</span></div><i>›</i></button>
+    <button class="act" data-tab="key"><span class="ico">${svg('open')}</span><div><b>문제집</b><span>정답·해설로 먼저 공부하고, 그다음 직접 풀며 테스트</span></div><i>›</i></button>
     <button class="act" data-go="daily"><span class="ico">${svg('bolt')}</span><div><b>오늘의 10문제</b><span>안 푼 문제와 틀린 문제를 섞어서</span></div><i>›</i></button>
     <button class="act" data-go="exam"><span class="ico">${svg('test')}</span><div><b>실전 모의고사 30문제</b><span>성경 전체에서 · 다 풀고 한 번에 채점</span></div><i>›</i></button>
     <button class="act" data-go="redo"${wc ? '' : ' disabled'}><span class="ico">${svg('redo')}</span><div><b>오답만 다시 풀기</b><span>${wc ? `틀린 문제 ${wc}개 · 맞히면 노트에서 빠져요` : '아직 틀린 문제가 없어요'}</span></div><i>›</i></button>
