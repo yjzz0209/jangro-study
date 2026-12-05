@@ -59,7 +59,7 @@ h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px}
 .row .r{margin-left:auto;text-align:right;flex:none;width:86px}
 .bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:6px}
 .bar>div{height:100%;background:var(--blue);border-radius:3px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 .tabs button{display:grid;justify-items:center;gap:2px;font-size:.75rem;color:var(--mut);min-height:54px;padding-top:6px;position:relative}
 .tabs button.on{color:var(--ink);font-weight:700}
 .tabs svg{width:24px;height:24px}
@@ -81,6 +81,51 @@ h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:32px 0 12px}
 .ch.no{background:var(--redw);border-color:var(--red)}
 .ch.no em{background:var(--red);color:#fff}
 .ch.dim{opacity:.45}
+.chs.ox{grid-template-columns:1fr 1fr}
+.hint{margin:16px 0 0;color:var(--sub);font-size:.95rem}
+.tt{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:var(--bluew);color:var(--blue);font-size:.75rem;font-weight:800}
+.rights{margin:20px 0 0;padding:14px 16px;list-style:none;background:var(--soft);border-radius:16px;display:grid;gap:8px}
+.rights li{display:flex;gap:10px;align-items:flex-start}
+.rights em{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--sub)}
+.mrows{display:grid;gap:12px;margin-top:16px}
+.mrow b{display:block;margin-bottom:6px}
+.mchips{display:flex;gap:8px}
+.mc{flex:1;min-height:48px;border-radius:12px;background:var(--soft);font-weight:800;font-size:1.05rem;border:2px solid transparent}
+.mc.sel{border-color:var(--blue);background:var(--bluew);color:var(--blue)}
+.mc.ok{background:var(--blue);color:#fff}
+.mc.no{background:var(--red);color:#fff}
+.kl{display:grid;gap:10px;margin-top:16px}
+.klead{margin:8px 0 2px;font-size:.92rem;color:var(--sub);font-weight:700}
+.kbox{margin:4px 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);white-space:pre-wrap;font-size:.95rem;line-height:1.6}
+.kqt{margin:6px 0 0;font-size:1.08rem;line-height:1.6;font-weight:600;white-space:pre-wrap}
+.kq .chs{margin-top:12px;gap:8px}
+.kq .ch{background:var(--card);min-height:52px;padding:12px 14px}
+.kin{display:flex;gap:8px;margin-top:12px}
+.kin input{flex:1;min-width:0;min-height:52px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font-size:1.05rem;background:var(--card);color:var(--ink);font-family:inherit}
+.kin input:focus{outline:none;border-color:var(--blue)}
+.kin .kb{padding:0 18px;font-size:1rem}
+.klink{display:block;margin:10px 0 0;color:var(--sub);font-size:.9rem;text-decoration:underline;background:none}
+.kverse{margin:8px 0;padding:10px 12px;background:var(--card);border-radius:12px;line-height:1.7;font-weight:600}
+.kbtns.two{grid-template-columns:1fr 1fr;margin-top:10px}
+.kq{background:var(--soft);border-radius:18px;padding:14px 14px 14px;border:2px solid transparent}
+.kq.isok{border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.kq.isno{border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.kh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kh b{font-size:1.1rem;font-weight:800}
+.tt.red{background:var(--redw);color:var(--red)}
+.kbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.kbtns.ox{grid-template-columns:1fr 1fr}
+.kb{min-height:52px;border-radius:14px;background:var(--card);font-size:1.25rem;font-weight:800;border:2px solid var(--line)}
+.kb.wide{grid-column:1/-1;font-size:1rem}
+.kb.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.kb.no{background:var(--red);border-color:var(--red);color:#fff}
+.kb.dim{opacity:.4}
+.kq .fb{margin-top:10px;padding:14px}
+.kq .fb .kbtns{grid-template-columns:1fr 1fr}
+.kq .fb .kb{font-size:1rem}
+.kref{margin:8px 0 0;font-weight:700;color:var(--ink)}
+.kfoot{display:flex;gap:8px;margin:16px 0 90px}
+.kfoot .btn{flex:1}
 .fb{margin-top:18px;border-radius:18px;padding:18px;animation:up .25s ease}
 .fb.ok{background:var(--bluew)}
 .fb.no{background:var(--redw)}
@@ -195,15 +240,135 @@ const wrongIds = () => Object.keys(st.w).filter(id => Q[id]).sort((a, b) => st.w
 function tabs() {
   const wc = wrongIds().length;
   $('#tabs').hidden = !!ses;
-  $('#tabs').innerHTML = [['home','홈','home'],['study','개념 공부','book'],['wrong','오답노트','note'],['me','내 기록','me']].map(([k, t, i]) =>
+  $('#tabs').innerHTML = [['home','홈','home'],['key','문제집','test'],['study','개념 공부','book'],['wrong','오답노트','note'],['me','내 기록','me']].map(([k, t, i]) =>
     `<button data-tab="${k}" class="${view.tab === k ? 'on' : ''}" aria-label="${t}">${svg(i)}<span>${t}</span>${k === 'wrong' && wc ? `<span class="dot">${wc > 99 ? '99+' : wc}</span>` : ''}</button>`).join('');
 }
 function render() {
   if (!who) { $('#tabs').hidden = true; $('#app').innerHTML = renderWho(); return; }
   tabs(); window.scrollTo(0, 0);
   if (ses) { $('#app').innerHTML = ses.done ? renderResult() : renderQ(); return; }
+  if (view.tab === 'key') { $('#app').innerHTML = renderKey(); return; }
   const v = view.book ? renderBook : { home: renderHome, study: renderStudy, wrong: renderWrong, me: renderMe }[view.tab];
   $('#app').innerHTML = v();
+}
+
+/* ---------- 문제집 (책 문제, 가족 비밀번호로 잠금) ---------- */
+let KEY = null, keyLoading = false, keyErr = '';
+const CIRC = ['', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+const PW_KEY = 'jangro-pw';
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decryptBook(pw) {
+  const r = await fetch('data/book.enc'); if (!r.ok) throw new Error('nofile');
+  const e = await r.json(), enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: e.iter, hash: 'SHA-256' }, base, { name: 'AES-CBC', length: 256 }, false, ['decrypt']);
+  let plain; try { plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: b64(e.iv) }, key, b64(e.ct)); } catch (x) { throw new Error('badpw'); }
+  try { return JSON.parse(new TextDecoder().decode(plain)); } catch (x) { throw new Error('badpw'); }
+}
+function loadKey(pw) {
+  if (KEY || keyLoading) return;
+  pw = pw || (() => { try { return localStorage.getItem(PW_KEY); } catch (e) { return null; } })();
+  if (!pw) return;
+  keyLoading = true; keyErr = '';
+  decryptBook(pw).then(x => { KEY = x; try { localStorage.setItem(PW_KEY, pw); } catch (e) {} })
+    .catch(err => { keyErr = err.message === 'badpw' ? '비밀번호가 달라요. 다시 입력해 주세요.' : '문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; if (err.message === 'badpw') try { localStorage.removeItem(PW_KEY); } catch (e) {} })
+    .finally(() => { keyLoading = false; if (view.tab === 'key') render(); });
+}
+const kid = (b, it) => b.book + '#' + it.no;
+const kChoice = it => Array.isArray(it.choices) && it.choices.length && typeof it.ans === 'number';
+const norm = s => String(s || '').replace(/[\s.,·、()（）'"‘’“”!?~\-]/g, '').toLowerCase();
+function kAnsText(it) {
+  if (kChoice(it)) return (CIRC[it.ans] || it.ans) + ' ' + it.choices[it.ans - 1];
+  return String(it.ans || '');
+}
+function kStat(b) { const bk = st.bk || {}; let s = 0, o = 0; b.items.forEach(it => { const r = bk[kid(b, it)]; if (r) { s++; if (r.ok) o++; } }); return { n: b.items.length, s, o }; }
+function kRow(b, it, prev) {
+  const r = (st.bk || {})[kid(b, it)], done = !!r, show = view.kshow, no = esc(String(it.no)), tp = it.type || 'mc';
+  const open = view.kopen && view.kopen[kid(b, it)];
+  const tag = { ox: 'OX', match: '연결', recite: '암송', short: '주관식', other: '보기' }[tp];
+  let h = '';
+  if (it.lead && (!prev || prev.lead !== it.lead)) h += `<p class="klead">${esc(it.lead)}</p>`;
+  if (it.box && (!prev || prev.box !== it.box)) h += `<div class="kbox">${esc(it.box)}</div>`;
+  h += `<div class="kh"><b>${no}.</b>${tag ? `<span class="tt">${tag}</span>` : ''}${it.chk ? '<span class="tt red">확인 필요</span>' : ''}</div><p class="kqt">${esc(it.q || '')}</p>`;
+  let ctrl = '';
+  if (kChoice(it)) {
+    ctrl = `<div class="chs${tp === 'ox' ? ' ox' : ''}">${it.choices.map((c, i) => { const v = i + 1; let cls = ''; if (done || show) cls = v === it.ans ? 'ok' : done && r.p === v ? 'no' : 'dim';
+      return `<button class="ch ${cls}" data-kp="${v}" data-kq="${no}" ${done || show ? 'disabled' : ''}><em>${v}</em><span>${esc(c)}${tp === 'ox' ? (v === 1 ? ' (O)' : ' (X)') : ''}</span></button>`; }).join('')}</div>`;
+  } else if (tp === 'recite') {
+    if (!done && !show && !open) ctrl = `<div class="kbtns"><button class="kb wide" data-kreveal="${no}">외워서 써 본 뒤, 정답 구절 보기</button></div>`;
+  } else if (!done && !show) {
+    ctrl = `<form class="kin" data-kform="${no}"><input name="a" autocomplete="off" placeholder="답을 입력하세요" aria-label="${no}번 답"><button class="kb">확인</button></form><button class="klink" data-kreveal="${no}" data-giveup="1">모르겠어요, 정답 보기</button>`;
+  }
+  let fb = '';
+  if (done || show || open) {
+    let cls, title, extra = '';
+    if (!done) { cls = 'ok'; title = tp === 'recite' ? '정답 구절' : '정답: ' + kAnsText(it); }
+    else if (r.ok) { cls = 'ok'; title = tp === 'recite' ? '잘 외우셨어요!' : '맞았어요!'; }
+    else { cls = 'no'; title = tp === 'recite' ? '한 번 더 외워 봐요' : '틀렸어요. 정답은 ' + kAnsText(it); }
+    if (tp === 'recite' && it.ans && it.ans !== '구절 참고') extra = `<p class="kverse">${esc(it.ans)}</p>`;
+    if (done && !r.ok && r.txt) extra += `<p class="mut" style="margin:6px 0 0">내가 쓴 답: ${esc(r.txt)}</p>`;
+    if (done && r.ok && kChoice(it) === false && tp !== 'recite') extra += `<p class="mut" style="margin:6px 0 0">정답: ${esc(kAnsText(it))}</p>`;
+    fb = `<div class="fb ${cls}" role="status"><b>${esc(title)}</b>${extra}${it.exp ? `<span>${esc(it.exp)}</span>` : ''}${it.ref ? `<p class="kref">📖 ${esc(it.ref)}</p>` : ''}
+    ${!done && tp === 'recite' ? `<div class="kbtns two"><button class="kb" data-kself="1" data-kq="${no}">맞게 외웠어요</button><button class="kb" data-kself="0" data-kq="${no}">아직이에요</button></div>` : ''}
+    ${!done && open && tp !== 'recite' && !kChoice(it) ? `<div class="kbtns two"><button class="kb" data-kself="0" data-kq="${no}">오답노트에 넣기</button></div>` : ''}
+    ${done && !r.ok && r.txt ? `<button class="klink" data-kself="1" data-kq="${no}">제가 쓴 답도 맞아요</button>` : ''}</div>`;
+  }
+  return `<div class="kq${done ? (r.ok ? ' isok' : ' isno') : ''}" id="kq-${no}">${h}${ctrl}${fb}</div>`;
+}
+function kRecord(b, it, p, ok, txt) {
+  st.bk = st.bk || {}; st.bk[kid(b, it)] = { p, ok, t: Date.now() }; if (txt) st.bk[kid(b, it)].txt = txt;
+  if (!st.days.includes(today())) st.days.push(today()); save();
+  if (navigator.vibrate) try { navigator.vibrate(ok ? 15 : [30, 40, 30]); } catch (x) {}
+}
+function kRefresh(b, it) {
+  const i = b.items.indexOf(it), el = document.getElementById('kq-' + it.no); if (el) el.outerHTML = kRow(b, it, b.items[i - 1]);
+  const s = kStat(b), h = $('#kstat'); if (h) h.textContent = `${s.s}/${s.n} 풀었어요 · ${s.o}개 맞힘`;
+}
+function renderKey() {
+  if (!KEY) {
+    loadKey();
+    if (keyLoading) return `<h1>문제집</h1><p class="sub">문제를 여는 중이에요…</p>`;
+    return `<h1>문제집</h1><p class="sub">가족만 볼 수 있게 잠겨 있어요.<br>비밀번호를 한 번만 넣으면 이 폰에선 계속 열려요.</p>
+    <form class="kin" id="pwf" style="margin-top:20px"><input id="pw" type="password" autocomplete="current-password" placeholder="가족 비밀번호" aria-label="가족 비밀번호"><button class="kb">열기</button></form>
+    ${keyErr ? `<p style="color:var(--red);margin-top:10px">${esc(keyErr)}</p>` : ''}`;
+  }
+  if (view.key == null) {
+    const tot = KEY.reduce((a, b) => { const s = kStat(b); a.n += s.n; a.s += s.s; a.o += s.o; return a; }, { n: 0, s: 0, o: 0 });
+    return `<h1>문제집 풀기</h1><p class="sub">아빠 책의 문제 그대로예요. 누르는 순간 채점하고,<br>왜 답인지 해설과 성경 위치를 바로 보여 드려요.</p>
+    <div class="card" style="margin-top:16px"><div class="stats"><div class="stat"><b>${tot.s}</b><span>푼 문제 / ${tot.n}</span></div><div class="stat"><b>${tot.o}</b><span>맞힌 문제</span></div><div class="stat"><b>${tot.s ? Math.round(tot.o / tot.s * 100) : 0}%</b><span>정답률</span></div></div></div>
+    <div class="list" style="margin-top:16px">${KEY.map((b, i) => { const s = kStat(b), p = s.n ? Math.round(s.s / s.n * 100) : 0;
+      return `<button class="row" data-key="${i}"><div><b>${esc(b.book)}</b><div class="mut">${s.n}문제${s.s ? ` · ${s.o}/${s.s} 맞힘` : ''}</div></div><div class="r"><div class="mut">${s.s ? p + '% 풂' : '시작 전'}</div><div class="bar"><div style="width:${p}%"></div></div></div></button>`; }).join('')}</div>
+    <p class="credit">정답과 해설은 Claude가 성경 본문으로 여러 번 따로 풀어 맞춰 본 것이에요.</p>`;
+  }
+  const b = KEY[view.key], s = kStat(b), f = view.kf || 'all', bk = st.bk || {};
+  const items = b.items.filter(it => { const r = bk[kid(b, it)]; return f === 'all' || (f === 'no' ? r && !r.ok : !r); });
+  return `<div class="top"><button class="back" data-keyback aria-label="문제집 목록">${svg('back')}</button></div>
+  <h1>${esc(b.book)}</h1><p class="sub" id="kstat">${s.s}/${s.n} 풀었어요 · ${s.o}개 맞힘</p>
+  <div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['all', '전체'], ['un', '안 푼 것'], ['no', '틀린 것']].map(([k, t]) => `<button data-kf="${k}" class="${f === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+  <div class="kl">${items.length ? items.map((it, i) => kRow(b, it, items[i - 1])).join('') : `<div class="empty"><p>${f === 'no' ? '틀린 문제가 없어요.' : '다 풀었어요!'}</p></div>`}</div>
+  <div class="kfoot"><button class="btn g" data-kshow>${view.kshow ? '정답 숨기기' : '정답 모두 보기'}</button>${s.s ? `<button class="btn g" data-kreset>이 권 다시 풀기</button>` : ''}</div>
+  <div class="foot"><div>${view.key > 0 ? `<button class="btn g" data-key="${view.key - 1}" style="width:40%">‹ ${esc(KEY[view.key - 1].book)}</button>` : ''}${view.key < KEY.length - 1 ? `<button class="btn" data-key="${view.key + 1}">${esc(KEY[view.key + 1].book)} ›</button>` : ''}</div></div>`;
+}
+document.addEventListener('submit', e => {
+  const f = e.target; e.preventDefault();
+  if (f.id === 'pwf') { const pw = $('#pw').value.trim(); if (pw) { loadKey(pw); render(); } return; }
+  if (f.dataset.kform != null && KEY && view.key != null) {
+    const b = KEY[view.key], it = b.items.find(x => String(x.no) === f.dataset.kform), v = f.a.value.trim(); if (!it || !v) return;
+    const ok = [it.ans].concat(it.alt || []).some(a => norm(a) === norm(v));
+    kRecord(b, it, null, ok, v); kRefresh(b, it);
+  }
+});
+function onKey(t, d) {
+  if (view.tab !== 'key' || !KEY || view.key == null) return false;
+  const b = KEY[view.key], find = no => b.items.find(x => String(x.no) === String(no));
+  if (d.kp != null) { const it = find(d.kq); if (!it || (st.bk || {})[kid(b, it)]) return true; const p = +d.kp; kRecord(b, it, p, p === it.ans); kRefresh(b, it); return true; }
+  if (d.kreveal != null && d.giveup) { const it = find(d.kreveal); kRecord(b, it, null, false); kRefresh(b, it); return true; }
+  if (d.kreveal != null) { const it = find(d.kreveal); view.kopen = view.kopen || {}; view.kopen[kid(b, it)] = 1; kRefresh(b, it); return true; }
+  if (d.kself != null) { const it = find(d.kq); kRecord(b, it, null, d.kself === '1'); kRefresh(b, it); return true; }
+  if (d.kf) { view.kf = d.kf; render(); return true; }
+  if ('kshow' in d) { view.kshow = !view.kshow; const y = scrollY; render(); scrollTo(0, y); return true; }
+  if ('kreset' in d) { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = '한 번 더 누르면 지워져요'; return true; } b.items.forEach(it => { delete st.bk[kid(b, it)]; }); save(); view.kopen = {}; render(); toast(b.book + ' 기록을 지웠어요'); return true; }
+  return false;
 }
 
 function ringSvg(p) {
@@ -220,6 +385,7 @@ function renderHome() {
     <div class="stats"><div class="stat"><b>${o.s}</b><span>풀어본 문제</span></div><div class="stat"><b>${o.acc}%</b><span>정답률</span></div><div class="stat"><b>${sk}일</b><span>연속 공부</span></div></div>
   </div>
   <div class="acts">
+    <button class="act" data-tab="key"><span class="ico">${svg('open')}</span><div><b>문제집 풀기</b><span>책을 펴고 번호만 누르면 바로 채점 · 근거와 성경 위치까지</span></div><i>›</i></button>
     <button class="act" data-go="daily"><span class="ico">${svg('bolt')}</span><div><b>오늘의 10문제</b><span>안 푼 문제와 틀린 문제를 섞어서</span></div><i>›</i></button>
     <button class="act" data-go="exam"><span class="ico">${svg('test')}</span><div><b>실전 모의고사 30문제</b><span>성경 전체에서 · 다 풀고 한 번에 채점</span></div><i>›</i></button>
     <button class="act" data-go="redo"${wc ? '' : ' disabled'}><span class="ico">${svg('redo')}</span><div><b>오답만 다시 풀기</b><span>${wc ? `틀린 문제 ${wc}개 · 맞히면 노트에서 빠져요` : '아직 틀린 문제가 없어요'}</span></div><i>›</i></button>
@@ -252,7 +418,7 @@ function renderWrong() {
   return `<h1>오답노트</h1><p class="sub">틀린 문제 ${ids.length}개. 다시 풀어서 맞히면 노트에서 빠져요.</p>
   <div style="margin:18px 0 4px"><button class="btn" data-go="redo">오답 ${ids.length}개 다시 풀기</button></div>
   ${BOOKS.filter(b => byBook[b.id]).map(b => `<div class="grp">${esc(b.name)} · ${byBook[b.id].length}개</div><div class="list">${byBook[b.id].map(id => { const q = Q[id], a = st.a[id] || {};
-    return `<div class="wn"><p style="font-weight:700">${esc(q.q)} <span class="ref">${esc(q.ref)}</span></p>${a.pick != null && a.pick !== q.answer ? `<p><span class="tag n">내 답</span>${esc(q.choices[a.pick])}</p>` : ''}<p><span class="tag y">정답</span><b>${esc(q.choices[q.answer])}</b></p><p class="mut">${esc(q.exp)}</p><p class="mut">틀린 횟수 ${a.wn || 1}번</p></div>`; }).join('')}</div>`).join('')}`;
+    return `<div class="wn"><p style="font-weight:700">${esc(q.q)} <span class="ref">${esc(q.ref)}</span></p>${a.pick != null && !isOk(q, a.pick) && q.type !== 'recite' ? `<p><span class="tag n">내 답</span>${esc(pickText(q, a.pick))}</p>` : ''}<p><span class="tag y">정답</span><b>${esc(ansText(q))}</b></p><p class="mut">${esc(q.exp)}</p><p class="mut">틀린 횟수 ${a.wn || 1}번</p></div>`; }).join('')}</div>`).join('')}`;
 }
 function renderMe() {
   const o = overall();
@@ -268,13 +434,28 @@ function renderMe() {
 }
 
 /* ---------- quiz ---------- */
+/* 유형: mc(4지선다, 기본) · ox(맞으면 ①, 틀리면 ②) · match(짝 연결, pairs) · recite(암송 자가 확인) */
+const TYPE_LABEL = { mc: '', ox: 'OX', match: '연결', recite: '암송' };
+const isOk = (q, p) => q.type === 'match' ? Array.isArray(p) && p.length === q.pairs.length && p.every((v, i) => v === i) : p === q.answer;
+const range = n => Array.from({ length: n }, (_, i) => i);
+function ansText(q) { return q.type === 'match' ? q.pairs.map(([l, r]) => l + ' → ' + r).join(' / ') : q.type === 'recite' ? q.ref + ' 암송' : q.choices[q.answer]; }
+function pickText(q, p) { if (p == null) return ''; if (q.type === 'match') return Array.isArray(p) ? q.pairs.map(([l], i) => l + ' → ' + (p[i] != null ? q.pairs[p[i]][1] : '?')).join(' / ') : ''; return q.choices[p]; }
 function start(mode, ids, title) {
   if (!ids.length) return toast('풀 문제가 없어요');
-  ses = { mode, ids, title, i: 0, picks: [], order: ids.map(id => shuffle([0, 1, 2, 3].slice(0, Q[id].choices.length))), locked: false, done: false };
+  ses = { mode, ids, title, i: 0, picks: [], cur: [], order: ids.map(id => { const q = Q[id]; return q.type === 'match' ? shuffle(range(q.pairs.length)) : (q.type === 'ox' || q.type === 'recite') ? range(q.choices.length) : shuffle(range(q.choices.length)); }), locked: false, done: false };
   render();
 }
+function renderMatch(s, q, answered) {
+  const pick = answered ? s.picks[s.i] : (s.mode === 'exam' && s.picks[s.i]) ? s.picks[s.i] : s.cur;
+  const ord = s.order[s.i];
+  const rights = ord.map((ri, k) => `<li><em>${k + 1}</em>${esc(q.pairs[ri][1])}</li>`).join('');
+  const rows = q.pairs.map(([l], li) => {
+    const chips = ord.map((ri, k) => { let cls = ''; if (answered) cls = ri === li ? 'ok' : pick[li] === ri ? 'no' : ''; else if (pick[li] === ri) cls = 'sel'; return `<button class="mc ${cls}" data-m="${li}:${ri}" ${answered ? 'disabled' : ''} aria-label="${esc(l)}에 ${k + 1}번 연결">${k + 1}</button>`; }).join('');
+    return `<div class="mrow"><b>${esc(l)}</b><div class="mchips">${chips}</div></div>`; }).join('');
+  return `<ol class="rights">${rights}</ol><div class="mrows">${rows}</div>`;
+}
 function record(id, pick) {
-  const q = Q[id], ok = pick === q.answer, a = st.a[id] || { n: 0, wn: 0 };
+  const q = Q[id], ok = isOk(q, pick), a = st.a[id] || { n: 0, wn: 0 };
   a.n++; a.ok = ok; a.pick = pick; if (!ok) a.wn = (a.wn || 0) + 1; st.a[id] = a;
   if (ok) delete st.w[id]; else st.w[id] = Date.now();
   if (!st.days.includes(today())) st.days.push(today());
@@ -282,17 +463,23 @@ function record(id, pick) {
 }
 function renderQ() {
   const s = ses, id = s.ids[s.i], q = Q[id], b = BOOKS.find(x => id.startsWith(x.id + '-'));
-  const pick = s.picks[s.i], answered = s.mode !== 'exam' && pick != null;
-  const chs = s.order[s.i].map((ci, k) => {
-    let cls = ''; if (answered) cls = ci === q.answer ? 'ok' : ci === pick ? 'no' : 'dim'; else if (pick === ci) cls = 'sel';
-    return `<button class="ch ${cls}" data-pick="${ci}" ${answered ? 'disabled' : ''}><em>${k + 1}</em><span>${esc(q.choices[ci])}</span></button>`; }).join('');
+  const pick = s.picks[s.i], answered = s.mode !== 'exam' && pick != null, tp = q.type || 'mc';
+  let body;
+  if (tp === 'match') body = renderMatch(s, q, answered);
+  else {
+    const chs = s.order[s.i].map((ci, k) => {
+      let cls = ''; if (answered) cls = ci === q.answer ? 'ok' : ci === pick ? 'no' : 'dim'; else if (pick === ci) cls = 'sel';
+      return `<button class="ch ${cls}" data-pick="${ci}" ${answered ? 'disabled' : ''}><em>${tp === 'recite' ? (ci ? '○' : '△') : k + 1}</em><span>${esc(q.choices[ci])}</span></button>`; }).join('');
+    body = (tp === 'recite' ? `<p class="hint">외워서 소리 내어 말해 본 뒤, 성경을 펴서 확인하고 눌러 주세요.</p>` : '') + `<div class="chs${tp === 'ox' ? ' ox' : ''}">${chs}</div>`;
+  }
   const last = s.i === s.ids.length - 1;
   let fb = '';
-  if (answered) { const ok = pick === q.answer; fb = `<div class="fb ${ok ? 'ok' : 'no'}" role="status"><b>${ok ? '정답이에요!' : '아쉬워요, 정답은 ' + (s.order[s.i].indexOf(q.answer) + 1) + '번'}</b><span>${esc(q.exp)}</span></div>`; }
-  const btn = s.mode === 'exam' ? `<button class="btn" data-next ${pick == null ? 'disabled' : ''}>${last ? '제출하고 채점하기' : '다음 문제'}</button>` : answered ? `<button class="btn" data-next>${last ? '결과 보기' : '다음 문제'}</button>` : `<button class="btn g" disabled>답을 골라주세요</button>`;
+  if (answered) { const ok = isOk(q, pick); const head = tp === 'recite' ? (ok ? '잘 외우셨어요!' : '오답노트에 넣어 둘게요. 다시 외워 봐요.') : ok ? '정답이에요!' : tp === 'match' ? '아쉬워요, 정답 연결을 확인하세요' : '아쉬워요, 정답은 ' + (s.order[s.i].indexOf(q.answer) + 1) + '번'; fb = `<div class="fb ${ok ? 'ok' : 'no'}" role="status"><b>${head}</b>${tp === 'match' && !ok ? `<span>${esc(ansText(q))}</span><br>` : ''}<span>${esc(q.exp)}</span></div>`; }
+  const ready = tp === 'match' ? (s.mode === 'exam' ? pick && pick.every(v => v != null) && pick.length === q.pairs.length : s.cur.length === q.pairs.length && s.cur.every(v => v != null)) : pick != null;
+  const btn = s.mode === 'exam' ? `<button class="btn" data-next ${ready ? '' : 'disabled'}>${last ? '제출하고 채점하기' : '다음 문제'}</button>` : answered ? `<button class="btn" data-next>${last ? '결과 보기' : '다음 문제'}</button>` : tp === 'match' ? `<button class="btn" data-mcheck ${ready ? '' : 'disabled'}>${ready ? '채점하기' : '모두 연결해 주세요'}</button>` : `<button class="btn g" disabled>${tp === 'recite' ? '외운 뒤 눌러 주세요' : '답을 골라주세요'}</button>`;
   return `<div class="top"><button class="back" data-quit aria-label="그만 풀기">${svg('back')}</button><div class="prog"><div style="width:${(s.i + (answered ? 1 : 0)) / s.ids.length * 100}%"></div></div><span class="mut">${s.i + 1}/${s.ids.length}</span></div>
-  <p class="qn">${esc(s.title)} · ${esc(b ? b.name : '')}</p><p class="qt">${esc(q.q)}</p><span class="ref">${esc(q.ref)}</span>
-  <div class="chs">${chs}</div>${fb}
+  <p class="qn">${esc(s.title)} · ${esc(b ? b.name : '')}${TYPE_LABEL[tp] ? ` <span class="tt">${TYPE_LABEL[tp]}</span>` : ''}</p><p class="qt">${esc(q.q)}</p><span class="ref">${esc(q.ref)}</span>
+  ${body}${fb}
   <div class="foot"><div>${s.mode === 'exam' && s.i > 0 ? '<button class="btn g" data-prev style="width:34%">이전</button>' : ''}${btn}</div></div>`;
 }
 function finish() {
@@ -301,11 +488,11 @@ function finish() {
   s.done = true; render();
 }
 function renderResult() {
-  const s = ses, ok = s.ids.filter((id, i) => s.picks[i] === Q[id].answer).length, n = s.ids.length, sc = Math.round(ok / n * 100);
-  const miss = s.ids.map((id, i) => ({ id, p: s.picks[i] })).filter(x => x.p !== Q[x.id].answer);
+  const s = ses, ok = s.ids.filter((id, i) => isOk(Q[id], s.picks[i])).length, n = s.ids.length, sc = Math.round(ok / n * 100);
+  const miss = s.ids.map((id, i) => ({ id, p: s.picks[i] })).filter(x => !isOk(Q[x.id], x.p));
   const msg = sc === 100 ? `만점이에요! ${who} 최고예요.` : sc >= 80 ? '아주 잘하셨어요.' : sc >= 60 ? '조금만 더 하면 돼요.' : '틀린 문제만 다시 보면 금방 올라요.';
   return `<div class="res"><p class="sub">${esc(s.title)}</p><div class="big">${sc}<span style="font-size:1.4rem">점</span></div><h1 style="font-size:1.4rem">${esc(msg)}</h1><p class="mut">${n}문제 중 ${ok}문제 정답</p></div>
-  ${miss.length ? `<h2>틀린 문제 ${miss.length}개</h2><div class="list">${miss.map(({ id, p }) => { const q = Q[id]; return `<div class="wn"><p style="font-weight:700">${esc(q.q)} <span class="ref">${esc(q.ref)}</span></p>${p != null ? `<p><span class="tag n">내 답</span>${esc(q.choices[p])}</p>` : ''}<p><span class="tag y">정답</span><b>${esc(q.choices[q.answer])}</b></p><p class="mut">${esc(q.exp)}</p></div>`; }).join('')}</div>` : ''}
+  ${miss.length ? `<h2>틀린 문제 ${miss.length}개</h2><div class="list">${miss.map(({ id, p }) => { const q = Q[id]; return `<div class="wn"><p style="font-weight:700">${esc(q.q)} <span class="ref">${esc(q.ref)}</span></p>${p != null && q.type !== 'recite' ? `<p><span class="tag n">내 답</span>${esc(pickText(q, p))}</p>` : ''}<p><span class="tag y">정답</span><b>${esc(ansText(q))}</b></p><p class="mut">${esc(q.exp)}</p></div>`; }).join('')}</div>` : ''}
   <div class="foot"><div>${miss.length ? '<button class="btn w" data-go="missed">틀린 것만 다시</button>' : ''}<button class="btn" data-home>홈으로</button></div></div>`;
 }
 
@@ -314,7 +501,10 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return;
   const d = t.dataset;
   if (d.who) { const first = !who; loadWho(d.who); ses = null; view.book = null; if (first) view.tab = 'home'; render(); if (!first) toast(d.who + '의 기록으로 바꿨어요'); return; }
-  if (d.tab) { ses = null; view.tab = d.tab; view.book = null; render(); }
+  if (onKey(t, d)) return;
+  if (d.tab) { ses = null; view.tab = d.tab; view.book = null; view.key = null; render(); }
+  else if (d.key != null) { view.key = +d.key; render(); }
+  else if ('keyback' in d) { view.key = null; render(); }
   else if (d.t) { view.t = d.t; render(); }
   else if (d.book) { view.book = d.book; render(); }
   else if ('back' in d) { view.book = null; render(); }
@@ -328,12 +518,21 @@ document.addEventListener('click', e => {
     else if (g === 'book') { const b = BOOKS.find(x => x.id === view.book); start('practice', b.questions.map((_, i) => b.id + '-' + i), b.name); }
     else if (g === 'missed') { const m = ses.ids.filter((id, i) => ses.picks[i] !== Q[id].answer); start('wrong', m, '틀린 것 다시'); }
   }
+  else if (d.m != null && ses && !ses.done) {
+    const [li, ri] = d.m.split(':').map(Number), q = Q[ses.ids[ses.i]];
+    let cur = ses.mode === 'exam' ? (ses.picks[ses.i] || []).slice() : ses.cur.slice();
+    for (let k = 0; k < q.pairs.length; k++) if (cur[k] === ri) cur[k] = undefined;
+    cur[li] = ri; cur.length = q.pairs.length;
+    if (ses.mode === 'exam') ses.picks[ses.i] = cur.every(v => v != null) ? cur : cur; else ses.cur = cur;
+    render();
+  }
+  else if ('mcheck' in d && ses && !ses.done) { const p = ses.cur.slice(); ses.picks[ses.i] = p; const ok = record(ses.ids[ses.i], p); if (navigator.vibrate) try { navigator.vibrate(ok ? 15 : [30, 40, 30]); } catch (x) {} render(); }
   else if (d.pick != null && ses && !ses.done) {
     const p = +d.pick; if (ses.mode === 'exam') { ses.picks[ses.i] = p; render(); }
     else if (ses.picks[ses.i] == null) { ses.picks[ses.i] = p; const ok = record(ses.ids[ses.i], p); if (navigator.vibrate) try { navigator.vibrate(ok ? 15 : [30, 40, 30]); } catch (x) {} render(); }
   }
-  else if ('next' in d) { if (ses.i === ses.ids.length - 1) finish(); else { ses.i++; render(); } }
-  else if ('prev' in d) { ses.i--; render(); }
+  else if ('next' in d) { ses.cur = []; if (ses.i === ses.ids.length - 1) finish(); else { ses.i++; render(); } }
+  else if ('prev' in d) { ses.cur = []; ses.i--; render(); }
   else if ('quit' in d) { if (ses.mode === 'exam' && ses.picks.some(p => p != null) && !t.dataset.sure) { t.dataset.sure = 1; toast('한 번 더 누르면 모의고사를 그만둬요'); return; } ses = null; render(); }
   else if ('home' in d) { ses = null; view.tab = 'home'; view.book = null; render(); }
 });
